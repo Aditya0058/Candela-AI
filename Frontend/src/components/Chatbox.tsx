@@ -13,7 +13,6 @@ function Chatbox({onSend, isLoading} : ChatboxProps) {
     const[message, setMessage] = useState("");
     const textareaRef = useRef<HTMLTextAreaElement>(null);
     const candela_model = localStorage.getItem('candela_model')
-    const user_input = document.getElementsByClassName("user-input")
 
     useEffect(() => {
         const el = textareaRef.current;
