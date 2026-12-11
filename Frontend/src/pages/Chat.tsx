@@ -86,6 +86,15 @@ function Chat({chats, updateChatMessages}: chatProps){
                 }),
             })
             const data = await response.json();
+
+            if (data.browser_notification?.type === 'timer') {
+                const delayMs = Math.max(Number(data.browser_notification.delay_seconds || 0), 0) * 1000;
+                const reminderText = data.browser_notification.message || 'Reminder';
+                window.setTimeout(() => {
+                    window.alert(reminderText);
+                }, delayMs);
+            }
+
             const assistantMessage = {
                 id: crypto.randomUUID(), 
                 role: 'assistant', 
