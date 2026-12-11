@@ -13,6 +13,7 @@ function Chatbox({onSend, isLoading} : ChatboxProps) {
     const[message, setMessage] = useState("");
     const textareaRef = useRef<HTMLTextAreaElement>(null);
     const candela_model = localStorage.getItem('candela_model')
+    const user_input = document.getElementsByClassName("user-input")
 
     useEffect(() => {
         const el = textareaRef.current;
@@ -24,6 +25,7 @@ function Chatbox({onSend, isLoading} : ChatboxProps) {
     // send Message function
     function sendMessage(){
         onSend(message);
+        setMessage("");
     }
     // entering to send and shift + enter to new line
     function onkeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
@@ -40,6 +42,7 @@ function Chatbox({onSend, isLoading} : ChatboxProps) {
                 placeholder="Enter Something here...." 
                 className="user-input" 
                 ref={textareaRef} 
+                value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 onKeyDown={onkeyDown}
                 disabled = {isLoading}
